@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard de Representante</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="container-geral">
+        <nav class="sidebar no-print">
+            <div class="user-info">
+                <i class="fa-solid fa-circle-user"></i>
+                <input type="text" id="userNameInput" placeholder="Seu nome aqui..."
+                    title="Clique para alterar seu nome">
+            </div>
+
+            <ul class="nav-links">
+                <li class="active"><i class="fa-solid fa-house"></i>Página Inicial</li>
+                <li><i class="fa-solid fa-address-book"></i>Cadastro Geral</li>
+                <li><i class="fa-solid fa-book"></i>Catálogos</li>
+                <li><i class="fa-solid fa-cart-shopping"></i>Histórico de Vendas</li>
+                <li><i class="fa-solid fa-percent"></i>Minha Comissão</li>
+                <li><i class="fa-solid fa-chart-line"></i>Relatórios</li>
+            </ul>
+
+            <div class="backup-controls" style="padding: 15px; margin-top: 20px; border-top: 1px solid rgba(255,255,255,0.1);">
+                <p style="font-size: 0.75em; margin-bottom: 10px; opacity: 0.6; text-transform: uppercase; letter-spacing: 1px;">Segurança de Dados</p>
+                
+                <button onclick="exportarXML()" class="btn-acao" style="background: rgba(255,255,255,0.1); color: #fff; font-size: 0.85em; width: 100%; border: none; padding: 10px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: 0.3s;">
+                    <i class="fa-solid fa-file-export"></i> Exportar XML
+                </button>
+
+                <label for="importar-xml" class="btn-acao" style="background: rgba(255,255,255,0.1); color: #fff; font-size: 0.85em; width: 100%; border: none; padding: 10px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 10px; margin-top: 10px; transition: 0.3s;">
+                    <i class="fa-solid fa-file-import"></i> Importar XML
+                </label>
+                <input type="file" id="importar-xml" style="display: none;" accept=".xml" onchange="importarXML(event)">
+            </div>
+        </nav>
+
+        <main class="main-content">
+
+            <section id="sessao-home">
+                <header>
+                    <h1>Painel de Vendas</h1>
+                </header>
+                <div class="header-vendas">
+                    <h2>Vendas Recentes</h2>
+                </div>
+                <div class="card-grid" id="cards-container"></div>
+                <button id="btn-abrir-modal" class="btn-novo-fixo no-print">
+                    <i class="fa-solid fa-plus"></i> Nova Venda
+                </button>
+            </section>
+
+            <section id="tela-cadastro" class="conteudo-sessao" style="display: none;">
+                <h2><i class="fa-solid fa-address-book"></i> Cadastro Geral</h2>
+                <form id="form-cadastro">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="tipo-cadastro">Tipo de Cadastro</label>
+                            <select id="tipo-cadastro" required onchange="toggleComissao()">
+                                <option value="cliente">Cliente</option>
+                                <option value="fornecedor">Fornecedor</option>
+                            </select>
+                        </div>
+                        <div class="form-group" id="group-comissao" style="display: none;">
+                            <label for="comissao-parceiro">Sua Comissão (%)</label>
+                            <input type="number" id="comissao-parceiro" placeholder="Ex: 10" step="0.1">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="nome-parceiro">Nome / Razão Social</label>
+                        <input type="text" id="nome-parceiro" placeholder="Nome completo ou Empresa" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email-parceiro">E-mail</label>
+                            <input type="email" id="email-parceiro" placeholder="exemplo@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="tel-parceiro">Telefone / WhatsApp</label>
+                            <input type="tel" id="tel-parceiro" placeholder="(00) 00000-0000">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cep">CEP</label>
+                        <div class="form-row">
+                            <input type="text" id="cep" placeholder="Apenas números" maxlength="8" style="flex: 1;">
+                            <button type="button" id="btn-buscar-cep" class="btn-acao"
+                                style="background: var(--accent-color); color: white; padding: 10px; border-radius: 10px;">Buscar</button>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group" style="flex: 2;"><input type="text" id="logradouro" placeholder="Rua" readonly></div>
+                        <div class="form-group" style="flex: 1;"><input type="text" id="cidade" placeholder="Cidade" readonly></div>
+                        <div class="form-group" style="max-width: 80px;"><input type="text" id="uf" placeholder="UF" readonly></div>
+                    </div>
+
+                    <div class="form-group" style="margin-top: 15px;">
+                        <label for="obs-parceiro">Observações</label>
+                        <textarea id="obs-parceiro" placeholder="Notas importantes sobre este contato..."
+                            style="width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #ddd; font-family: inherit; resize: vertical; min-height: 80px;"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-salvar" style="margin-top: 15px;">Salvar Cadastro</button>
+                </form>
+
+                <div style="margin-top: 30px;">
+                    <h3>Lista de Contatos</h3>
+                    <div class="tabela-itens">
+                        <table class="tabela-geral">
+                            <thead>
+                                <tr>
+                                    <th>Tipo</th>
+                                    <th>Nome</th>
+                                    <th>Contato</th>
+                                    <th>Info</th>
+                                    <th class="no-print">Detalhes</th>
+                                    <th class="no-print">Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabela-contatos-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tela-catalogos" class="conteudo-sessao" style="display:none;">
+                <h2><i class="fa-solid fa-book"></i> Catálogo de Produtos</h2>
+                <form id="form-produto">
+                    <input type="hidden" id="prod-id">
+                    <div class="form-row">
+                        <div class="form-group" style="flex: 2;">
+                            <label for="prod-nome">Nome do Produto</label>
+                            <input type="text" id="prod-nome" placeholder="Ex: Camiseta Polo" required>
+                        </div>
+                        <div class="form-group" style="flex: 1;">
+                            <label for="prod-preco">Preço Unitário (R$)</label>
+                            <input type="number" id="prod-preco" step="0.01" placeholder="0.00" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-salvar" id="btn-salvar-produto">Salvar Produto</button>
+                </form>
+
+                <div style="margin-top: 20px;" class="tabela-itens">
+                    <table class="tabela-geral">
+                        <thead>
+                            <tr>
+                                <th>Produto</th>
+                                <th>Preço</th>
+                                <th style="width: 100px;" class="no-print">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabela-produtos-body"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="tela-minhas-vendas" class="conteudo-sessao" style="display: none;">
+                <div class="header-vendas" style="display: flex; justify-content: space-between; align-items: center;">
+                    <h2><i class="fa-solid fa-chart-line"></i> Relatório de Vendas</h2>
+                    <button id="btn-imprimir" class="btn-salvar no-print"
+                        style="background: #34495e; width: auto; padding: 10px 20px;">
+                        <i class="fa-solid fa-print"></i> Imprimir Relatório
+                    </button>
+                </div>
+
+                <div class="filtros-vendas no-print" style="display: flex; gap: 10px; margin-top: 15px;">
+                    <select id="filtro-fornecedor"></select>
+                    <input type="month" id="filtro-mes">
+                </div>
+
+                <div class="tabela-itens">
+                    <table class="tabela-geral">
+                        <thead>
+                            <tr>
+                                <th>Data</th>
+                                <th>Cliente</th>
+                                <th>Fornecedor</th>
+                                <th>Valor</th>
+                                <th>Comissão</th>
+                                <th class="no-print">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabela-vendas-detalhada"></tbody>
+                    </table>
+                </div>
+
+                <div id="rodape-impressao" class="only-print">
+                    <div style="text-align: right; margin-top: 30px; border-top: 2px solid #000; padding-top: 10px;">
+                        <strong style="font-size: 1.2em;">Meu Faturamento (R$):
+                            <span id="faturamento-total-print">R$ 0,00 </span>
+                        </strong>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tela-comissao" class="conteudo-sessao" style="display: none;">
+                <h2><i class="fa-solid fa-percent"></i> Minha Comissão Acumulada</h2>
+                <div class="card-venda"
+                    style="text-align: center; border-top: 5px solid #27ae60; margin-top: 20px; padding: 40px;">
+                    <h3>Total Gerado em Comissões</h3>
+                    <div id="valor-total-comissao" class="valor" style="font-size: 3.5em; color: #27ae60;">R$ 0,00</div>
+                    <p style="color: #666; margin-top: 15px;">Baseado nas porcentagens configuradas em cada fornecedor.</p>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <div id="modal-venda" class="modal no-print">
+        <div class="modal-content">
+            <span class="close-modal" onclick="fecharModalVenda()">&times;</span>
+            <h2><i class="fa-solid fa-cart-plus"></i> Nova Venda</h2>
+
+            <form id="form-venda-rapida">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Cliente</label>
+                        <select id="select-cliente-modal" required>
+                            <option value="">Selecione o cliente...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Fornecedor (Origem)</label>
+                        <select id="select-fornecedor-modal" required>
+                            <option value="">Selecione o fornecedor...</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row" style="background: #f1f1f1; padding: 15px; border-radius: 8px;">
+                    <div class="form-group" style="flex: 2;">
+                        <label>Produto</label>
+                        <select id="select-produto-modal">
+                            <option value="">Selecione um produto...</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="max-width: 80px;">
+                        <label>Qtd</label>
+                        <input type="number" id="qtd-produto" value="1" min="1">
+                    </div>
+                    <div class="form-group" style="align-self: flex-end;">
+                        <button type="button" id="btn-add-item" class="btn-salvar" style="padding: 11px 15px;">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="tabela-itens" style="max-height: 200px; overflow-y: auto; margin: 15px 0;">
+                    <table id="tabela-venda" class="tabela-geral">
+                        <thead>
+                            <tr>
+                                <th>Produto</th>
+                                <th>Qtd</th>
+                                <th>Subtotal</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+
+                <div class="form-row footer-modal" style="align-items: center; border-top: 1px solid #ddd; padding-top: 15px;">
+                    <div class="total-venda" style="text-align: right; flex: 1;">
+                        <span style="font-size: 1.1em;">Total: </span>
+                        <strong id="total-venda-valor" style="font-size: 1.8em; color: var(--success-color);">R$ 0,00</strong>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-finalizar" style="width: 100%; margin-top: 20px;">Finalizar Venda</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-detalhes" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="fecharModalDetalhes()">&times;</span>
+            <h2><i class="fa-solid fa-list-check"></i> Detalhes do Pedido</h2>
+            <div id="conteudo-detalhes"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
