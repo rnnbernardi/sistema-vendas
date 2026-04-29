@@ -2,7 +2,7 @@ const CACHE_NAME = 'vendas-estoque-v1';
 const assets = [
   "/",
   "/index.html",
-  "/style.css",
+  "/styles.css",
   "/script.js",
   "https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
 ];
