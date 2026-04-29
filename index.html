@@ -27,14 +27,19 @@
                 <li><i class="fa-solid fa-chart-line"></i>Relatórios</li>
             </ul>
 
-            <div class="backup-controls" style="padding: 15px; margin-top: 20px; border-top: 1px solid rgba(255,255,255,0.1);">
-                <p style="font-size: 0.75em; margin-bottom: 10px; opacity: 0.6; text-transform: uppercase; letter-spacing: 1px;">Segurança de Dados</p>
-                
-                <button onclick="exportarXML()" class="btn-acao" style="background: rgba(255,255,255,0.1); color: #fff; font-size: 0.85em; width: 100%; border: none; padding: 10px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: 0.3s;">
+            <div class="backup-controls"
+                style="padding: 15px; margin-top: 20px; border-top: 1px solid rgba(255,255,255,0.1);">
+                <p
+                    style="font-size: 0.75em; margin-bottom: 10px; opacity: 0.6; text-transform: uppercase; letter-spacing: 1px;">
+                    Segurança de Dados</p>
+
+                <button onclick="exportarXML()" class="btn-acao"
+                    style="background: rgba(255,255,255,0.1); color: #fff; font-size: 0.85em; width: 100%; border: none; padding: 10px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: 0.3s;">
                     <i class="fa-solid fa-file-export"></i> Exportar XML
                 </button>
 
-                <label for="importar-xml" class="btn-acao" style="background: rgba(255,255,255,0.1); color: #fff; font-size: 0.85em; width: 100%; border: none; padding: 10px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 10px; margin-top: 10px; transition: 0.3s;">
+                <label for="importar-xml" class="btn-acao"
+                    style="background: rgba(255,255,255,0.1); color: #fff; font-size: 0.85em; width: 100%; border: none; padding: 10px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 10px; margin-top: 10px; transition: 0.3s;">
                     <i class="fa-solid fa-file-import"></i> Importar XML
                 </label>
                 <input type="file" id="importar-xml" style="display: none;" accept=".xml" onchange="importarXML(event)">
@@ -99,9 +104,12 @@
                     </div>
 
                     <div class="form-row">
-                        <div class="form-group" style="flex: 2;"><input type="text" id="logradouro" placeholder="Rua" readonly></div>
-                        <div class="form-group" style="flex: 1;"><input type="text" id="cidade" placeholder="Cidade" readonly></div>
-                        <div class="form-group" style="max-width: 80px;"><input type="text" id="uf" placeholder="UF" readonly></div>
+                        <div class="form-group" style="flex: 2;"><input type="text" id="logradouro" placeholder="Rua"
+                                readonly></div>
+                        <div class="form-group" style="flex: 1;"><input type="text" id="cidade" placeholder="Cidade"
+                                readonly></div>
+                        <div class="form-group" style="max-width: 80px;"><input type="text" id="uf" placeholder="UF"
+                                readonly></div>
                     </div>
 
                     <div class="form-group" style="margin-top: 15px;">
@@ -209,7 +217,8 @@
                     style="text-align: center; border-top: 5px solid #27ae60; margin-top: 20px; padding: 40px;">
                     <h3>Total Gerado em Comissões</h3>
                     <div id="valor-total-comissao" class="valor" style="font-size: 3.5em; color: #27ae60;">R$ 0,00</div>
-                    <p style="color: #666; margin-top: 15px;">Baseado nas porcentagens configuradas em cada fornecedor.</p>
+                    <p style="color: #666; margin-top: 15px;">Baseado nas porcentagens configuradas em cada fornecedor.
+                    </p>
                 </div>
             </section>
 
@@ -269,14 +278,17 @@
                     </table>
                 </div>
 
-                <div class="form-row footer-modal" style="align-items: center; border-top: 1px solid #ddd; padding-top: 15px;">
+                <div class="form-row footer-modal"
+                    style="align-items: center; border-top: 1px solid #ddd; padding-top: 15px;">
                     <div class="total-venda" style="text-align: right; flex: 1;">
                         <span style="font-size: 1.1em;">Total: </span>
-                        <strong id="total-venda-valor" style="font-size: 1.8em; color: var(--success-color);">R$ 0,00</strong>
+                        <strong id="total-venda-valor" style="font-size: 1.8em; color: var(--success-color);">R$
+                            0,00</strong>
                     </div>
                 </div>
 
-                <button type="submit" class="btn-finalizar" style="width: 100%; margin-top: 20px;">Finalizar Venda</button>
+                <button type="submit" class="btn-finalizar" style="width: 100%; margin-top: 20px;">Finalizar
+                    Venda</button>
             </form>
         </div>
     </div>
@@ -290,5 +302,17 @@
     </div>
 
     <script src="script.js"></script>
+
+    <script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", function () {
+                navigator.serviceWorker
+                    .register("/sw.js")
+                    .then(res => console.log("Service Worker registado!"))
+                    .catch(err => console.log("Erro no registo", err));
+            });
+        }
+    </script>
 </body>
+
 </html>
